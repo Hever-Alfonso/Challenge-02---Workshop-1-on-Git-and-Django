@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card mb-3">
+    <img src="{{ movie.image.url }}" class="card-img-top" alt="{{ movie.title }}">
+    <div class="card-body">
+        <h2 class="card-title">{{ movie.title }}</h2>
+        <p class="card-text">{{ movie.description }}</p>
+        {% if movie.url %}
+            <a href="{{ movie.url }}" class="btn btn-success" target="_blank">Watch / Info</a>
+        {% endif %}
+        <a href="/" class="btn btn-secondary mt-2">← Back to Home</a>
+    </div>
+</div>
+{% endblock %}

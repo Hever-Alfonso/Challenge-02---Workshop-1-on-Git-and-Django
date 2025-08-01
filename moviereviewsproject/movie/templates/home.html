@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="mb-4">Welcome to Movie Reviews – Hever Alfonso</h1>
+
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchMovie" class="form-control" placeholder="Search for a movie...">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    {% for movie in movies %}
+        <div class="card mb-3">
+            <div class="row g-0">
+                <div class="col-md-3">
+                    <img src="{{ movie.image.url }}" class="img-fluid rounded-start" alt="{{ movie.title }}">
+                </div>
+                <div class="col-md-9">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ movie.title }}</h5>
+                        <p class="card-text">{{ movie.description }}</p>
+                        <a href="{% url 'movie_detail' movie.pk %}" class="btn btn-outline-primary btn-sm">More info</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}
